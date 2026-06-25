@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Watchpost Supportive Housing — Business Card</title>
+<!--
+  WSH Business Card — front + back, US 3.5in x 2in, with 0.125in bleed (print-shop ready).
+  HOW TO USE:
+    1. Edit the spots marked EDIT below (name/title if not Della; add phone when issued).
+    2. Open in Chrome/Edge → Print → Save as PDF → Background graphics ON, margins None.
+       You'll get one Letter page with FRONT + BACK side by side at exact size, crop marks shown.
+    3. Send the PDF to a printer, OR copy each card's dimensions into Canva/Vistaprint
+       (trim 3.5x2in, bleed 0.125in, safe margin 0.125in).
+  Brand matches the live WSH site. Honesty rule: no fabricated phone/credentials.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,600&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand:#F7F5F0; --linen:#FFFFFF; --sage:#EAEDE6;
+    --pine:#22302A; --stone:#5B665E;
+    --forest:#3A5A40; --moss:#2C4632; --harvest:#B08A2E; --harvest-deep:#8F6F22;
+    --whisper:rgba(34,48,42,0.10); --whisper-strong:rgba(34,48,42,0.16);
+    --font-display:"Fraunces", Georgia, serif;
+    --font-sans:"Source Sans 3", system-ui, sans-serif;
+    --font-mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body { font-family:var(--font-sans); color:var(--pine); background:#cfccc4; -webkit-font-smoothing:antialiased; }
+  .sheet { width:8.5in; min-height:11in; margin:0 auto; background:#fff; padding:0.9in 0 0; display:flex; flex-direction:column; align-items:center; gap:0.55in; }
+  .note { font-family:var(--font-sans); font-size:11px; color:var(--stone); width:5in; text-align:center; line-height:1.5; }
+
+  /* Card with bleed: 3.75 x 2.25 (3.5x2 trim + 0.125 bleed each side) */
+  .card-wrap { position:relative; }
+  .card {
+    width:3.75in; height:2.25in; position:relative; overflow:hidden;
+    box-shadow:0 2px 10px rgba(34,48,42,0.18);
+  }
+  /* trim guide (where it's cut: inset 0.125in) */
+  .card-wrap::after {
+    content:""; position:absolute; inset:0.125in; pointer-events:none;
+    outline:1px dashed rgba(34,48,42,0.30); outline-offset:0;
+  }
+  .label { position:absolute; top:-22px; left:0; font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--stone); }
+
+  /* content lives inside the safe area: padded 0.25in from bleed edge */
+  .safe { position:absolute; inset:0.25in; }
+
+  /* FRONT */
+  .front { background:var(--sand); }
+  .front .top { display:flex; align-items:center; gap:9px; }
+  .front .top svg { width:30px; height:30px; }
+  .front .name-mark { font-family:var(--font-display); font-size:17px; font-weight:600; letter-spacing:-0.3px; line-height:1; color:var(--pine); }
+  .front .sub-mark { font-size:6.6px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--stone); margin-top:2.5px; }
+  .front .rule { height:2px; width:30px; background:var(--harvest); border:0; border-radius:2px; margin:13px 0 9px; }
+  .front .person { font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--pine); line-height:1.1; }
+  .front .title { font-size:8.4px; font-weight:600; letter-spacing:0.04em; color:var(--forest); margin-top:2px; }
+  .front .contact { position:absolute; left:0; bottom:0; font-size:8px; line-height:1.7; color:var(--pine); }
+  .front .contact .mono { font-family:var(--font-mono); }
+  .front .vet { position:absolute; right:0; bottom:0; text-align:right; font-size:6.4px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--stone); }
+
+  /* BACK */
+  .back { background:var(--forest); }
+  .back .safe { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .back svg { width:42px; height:42px; }
+  .back .name-mark { font-family:var(--font-display); font-size:21px; font-weight:600; letter-spacing:-0.4px; color:#fff; line-height:1; margin-top:11px; }
+  .back .sub-mark { font-size:7px; font-weight:600; letter-spacing:0.24em; text-transform:uppercase; color:#CFE0C9; margin-top:5px; }
+  .back .tag { font-family:var(--font-display); font-style:italic; font-size:10px; color:#E4DFD3; margin-top:11px; }
+  .back .url { position:absolute; left:0; right:0; bottom:0.18in; text-align:center; font-size:7px; font-weight:600; letter-spacing:0.08em; color:#CFE0C9; }
+
+  @media print {
+    body { background:#fff; }
+    /* Release the fixed 11in box so @page owns pagination — prevents a blank 2nd page. */
+    .sheet { min-height:0; height:auto; padding:0.6in 0 0; box-shadow:none; }
+    .note { display:none; }
+    .label { display:none; }
+    @page { size:Letter; margin:0; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <p class="note">Business card — front &amp; back at exact size (3.5×2in trim, 0.125in bleed). Dashed line = trim. Print: Save as PDF, Background graphics ON, margins None. This note is hidden when printing.</p>
+
+  <!-- FRONT -->
+  <div class="card-wrap">
+    <span class="label">Front</span>
+    <div class="card front">
+      <div class="safe">
+        <div class="top">
+          <svg viewBox="0 0 34 34" aria-hidden="true">
+            <path d="M17 6 L28 16" stroke="#22302a" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17 6 L6 16" stroke="#22302a" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M6 23 H28" stroke="#b08a2e" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="17" cy="6" r="2.1" fill="#22302a"/>
+          </svg>
+          <div>
+            <div class="name-mark">Watchpost</div>
+            <div class="sub-mark">Supportive Housing</div>
+          </div>
+        </div>
+        <hr class="rule" />
+        <!-- EDIT: name + title -->
+        <div class="person">Della Henry</div>
+        <div class="title">Founder &amp; Chief Executive Officer</div>
+
+        <div class="contact">
+          <!-- EDIT: add phone line when a public number exists -->
+          <span class="mono">contract@watchposthousing.com</span><br>
+          <span class="mono">watchposthousing.com</span><br>
+          Atlanta Metro · State of Georgia
+        </div>
+        <div class="vet">Veteran-Led<br>Veteran-Delivered</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACK -->
+  <div class="card-wrap">
+    <span class="label">Back</span>
+    <div class="card back">
+      <div class="safe">
+        <svg viewBox="0 0 34 34" aria-hidden="true">
+          <path d="M17 6 L28 16" stroke="#f7f5f0" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M17 6 L6 16" stroke="#f7f5f0" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6 23 H28" stroke="#b08a2e" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="17" cy="6" r="2.1" fill="#f7f5f0"/>
+        </svg>
+        <div class="name-mark">Watchpost</div>
+        <div class="sub-mark">Supportive Housing</div>
+        <div class="tag">A place to land for those who served.</div>
+        <div class="url">watchposthousing.com</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

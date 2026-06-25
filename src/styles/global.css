@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts (no third-party CDN). Scoped to this site only. */
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/source-sans-3";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/*
+  Watchpost Supportive Housing - design tokens.
+  Warm green + gold blend: earthy forest-green foundation, muted harvest-gold
+  accent, warm sand neutrals. Dignified, human, "a place to land."
+  See DESIGN.md for the full rationale and contrast notes.
+*/
+@theme {
+  /* Surfaces */
+  --color-sand: #f7f5f0; /* primary canvas */
+  --color-linen: #ffffff; /* card / container fill */
+  --color-sage-wash: #eaede6; /* alternating section band */
+
+  /* Ink + text */
+  --color-pine: #22302a; /* primary text (near-black, green cast) */
+  --color-stone: #5b665e; /* secondary text, metadata */
+
+  /* Brand */
+  --color-forest: #3a5a40; /* primary brand, CTA fill, active states */
+  --color-moss: #2c4632; /* hover/pressed, footer ground */
+  --color-forest-soft: #4a6b50; /* lighter forest for large headings on sand */
+
+  /* Accent (used sparingly, like a seal) */
+  --color-harvest: #b08a2e; /* thin rules, eyebrows, focus underline */
+  --color-harvest-deep: #8f6f22; /* harvest on light where more contrast helps */
+
+  /* Borders */
+  --color-whisper: rgba(34, 48, 42, 0.1); /* 1px structural lines */
+  --color-whisper-strong: rgba(34, 48, 42, 0.16);
+
+  /* Fonts */
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Container */
+  --container-prose: 65ch;
+
+  /* Soft, warm-tinted elevation (never cool gray) */
+  --shadow-soft: 0 1px 2px rgba(34, 48, 42, 0.04), 0 8px 24px rgba(34, 48, 42, 0.06);
+  --shadow-lift: 0 2px 4px rgba(34, 48, 42, 0.06), 0 14px 36px rgba(34, 48, 42, 0.1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-sand);
+    color: var(--color-pine);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem; /* 17px base - comfortable reading */
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-pine);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    font-weight: 560;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--color-forest);
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover {
+    color: var(--color-moss);
+  }
+
+  /* Visible, on-brand focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Tabular figures for codes/identifiers. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Quiet spring-style reveal on scroll. Disabled under reduced-motion above. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220" role="img" aria-label="Watchpost Supportive Housing">
+  <title>Watchpost Supportive Housing — stacked (centered) lockup</title>
+  <!-- Stacked lockup for square-ish placements: covers, badges, social avatars with text. -->
+  <g transform="translate(160 16)">
+    <g transform="translate(-30.6 0) scale(1.8)">
+      <path d="M17 6 L28 16" stroke="#22302a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M17 6 L6 16" stroke="#22302a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M6 23 H28" stroke="#b08a2e" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="17" cy="6" r="2.1" fill="#22302a"/>
+    </g>
+  </g>
+  <text x="160" y="142" text-anchor="middle"
+    font-family="'Fraunces', Georgia, 'Times New Roman', serif"
+    font-size="46" font-weight="600" letter-spacing="-0.5"
+    fill="#22302a">Watchpost</text>
+  <text x="160" y="170" text-anchor="middle"
+    font-family="'Source Sans 3', system-ui, sans-serif"
+    font-size="15" font-weight="600" letter-spacing="3.5"
+    fill="#5b665e">SUPPORTIVE HOUSING</text>
+  <line x1="132" y1="190" x2="188" y2="190" stroke="#b08a2e" stroke-width="2" stroke-linecap="round"/>
+</svg>

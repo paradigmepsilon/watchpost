@@ -1,0 +1,99 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+import Card from "../components/Card.astro";
+import Picture from "../components/Picture.astro";
+import { differentiators } from "../config/company";
+---
+
+<Layout route="/differentiators">
+  <!-- Hero bar with image -->
+  <section class="bg-sand">
+    <div
+      class="mx-auto grid max-w-[1180px] items-center gap-12 px-5 py-[clamp(3.5rem,7vw,6.5rem)] sm:px-8 lg:grid-cols-[1fr_1fr]"
+    >
+      <div>
+        <Eyebrow>Differentiators</Eyebrow>
+        <h1 class="mt-6 text-[clamp(2.1rem,4.5vw,3rem)] font-semibold">
+          Why partners choose Watchpost.
+        </h1>
+        <p class="mt-5 max-w-[52ch] text-lg text-stone">
+          Mission credibility and operational competence, together: the combination this
+          work requires.
+        </p>
+        <div class="mt-9">
+          <Button href="/contact">Start a partner inquiry</Button>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <Picture
+          name="differentiators-hero"
+          width={1600}
+          height={893}
+          ratio="aspect-[16/10] lg:aspect-[4/3]"
+          eager={true}
+          alt="A Watchpost leader shaking hands with a partner in a bright, welcoming office while a colleague looks on"
+        />
+      </div>
+    </div>
+  </section>
+
+  <Section tone="linen">
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        differentiators.map((item, index) => (
+          <Card class="reveal">
+            <div class="flex items-start gap-4">
+              <span class="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest/8 font-mono text-[0.85rem] font-medium text-forest ring-1 ring-forest/10">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h2 class="text-[1.3rem] font-semibold text-pine">{item.title}</h2>
+                <p class="mt-2.5 text-stone">{item.body}</p>
+              </div>
+            </div>
+          </Card>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Regional familiarity -->
+  <Section tone="wash">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div class="reveal">
+        <Eyebrow>Atlanta metro footprint</Eyebrow>
+        <Picture
+          name="neighborhood"
+          width={1500}
+          height={1120}
+          ratio="aspect-[4/3]"
+          class="mt-6"
+          alt="A quiet, tree-lined street of tidy single-family homes with front porches in an Atlanta-area neighborhood at golden hour"
+        />
+      </div>
+      <div>
+        <h2 class="text-[clamp(1.6rem,3vw,2.1rem)] font-semibold">
+          Familiar with the agencies that matter here.
+        </h2>
+        <p class="mt-4 max-w-[60ch] text-lg text-stone">
+          Watchpost brings working familiarity with the public housing authorities,
+          VA healthcare system, and veteran service organizations across metropolitan
+          Atlanta, relationships and processes we are positioned to build on.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="sand" width="narrow" class="text-center">
+    <h2 class="text-[clamp(1.6rem,3vw,2.1rem)] font-semibold">
+      Let's talk about working together.
+    </h2>
+    <div class="mt-8 flex justify-center">
+      <Button href="/contact">Start a partner inquiry</Button>
+    </div>
+  </Section>
+</Layout>

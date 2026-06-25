@@ -1,0 +1,47 @@
+---
+/**
+ * Responsive photographic image: serves WebP with a JPG fallback via <picture>,
+ * inside a rounded frame that preserves aspect ratio. Real photography lives in
+ * /public/images (see README "Imagery swap list").
+ */
+interface Props {
+  /** Base name in /images, without extension (e.g. "home-hero"). */
+  name: string;
+  /** Required, meaningful alt text. */
+  alt: string;
+  /** Intrinsic dimensions, for layout stability (prevents CLS). */
+  width: number;
+  height: number;
+  /** Aspect-ratio utility for the frame, e.g. "aspect-[4/5]". */
+  ratio?: string;
+  /** Eager-load above-the-fold images (e.g. the hero). */
+  eager?: boolean;
+  class?: string;
+}
+
+const {
+  name,
+  alt,
+  width,
+  height,
+  ratio = "aspect-[4/3]",
+  eager = false,
+  class: className = "",
+} = Astro.props;
+---
+
+<figure class:list={["relative overflow-hidden rounded-3xl bg-sage-wash", ratio, className]}>
+  <picture>
+    <source srcset={`/images/${name}.webp`} type="image/webp" />
+    <img
+      src={`/images/${name}.jpg`}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      fetchpriority={eager ? "high" : "auto"}
+      class="h-full w-full object-cover"
+    />
+  </picture>
+</figure>

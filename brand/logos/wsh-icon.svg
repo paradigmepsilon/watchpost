@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 34 34" role="img" aria-label="Watchpost Supportive Housing icon">
+  <title>Watchpost Supportive Housing — sentinel mark</title>
+  <!-- Sentinel chevron (the watch-point) sheltering a steady harvest-gold baseline (a place to land). -->
+  <path d="M17 6 L28 16" stroke="#22302a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M17 6 L6 16" stroke="#22302a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M6 23 H28" stroke="#b08a2e" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="17" cy="6" r="2.1" fill="#22302a"/>
+</svg>

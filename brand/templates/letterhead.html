@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Watchpost Supportive Housing — Letterhead</title>
+<!--
+  WSH Letterhead — US Letter. Use as (a) printed blank stationery, or (b) a typed-letter template.
+  HOW TO USE:
+    1. Type your letter into the .body section (replace the sample text), or print blank.
+    2. Edit <!-- EDIT --> spots (add phone when issued).
+    3. Chrome/Edge → Print → Save as PDF → Background graphics ON, margins None.
+  The header band + footer repeat the brand; body uses Source Sans 3 at letter size.
+  Honesty rule: no fabricated identifiers; certs referenced only as in-process if mentioned.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,600&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand:#F7F5F0; --linen:#FFFFFF; --sage:#EAEDE6;
+    --pine:#22302A; --stone:#5B665E;
+    --forest:#3A5A40; --moss:#2C4632; --harvest:#B08A2E; --harvest-deep:#8F6F22;
+    --whisper:rgba(34,48,42,0.10); --whisper-strong:rgba(34,48,42,0.16);
+    --font-display:"Fraunces", Georgia, serif;
+    --font-sans:"Source Sans 3", system-ui, sans-serif;
+    --font-mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body { font-family:var(--font-sans); color:var(--pine); background:#e7e4dc; font-size:11.5px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .page { width:8.5in; height:10.92in; margin:0 auto; background:var(--linen); position:relative; overflow:hidden; display:flex; flex-direction:column; }
+
+  /* HEADER BAND */
+  header { background:var(--forest); color:var(--sand); padding:0.34in 0.75in; display:flex; justify-content:space-between; align-items:center; gap:18px; }
+  header .brand { display:flex; align-items:center; gap:12px; }
+  header .brand svg { width:38px; height:38px; }
+  header .name { font-family:var(--font-display); font-size:21px; font-weight:600; letter-spacing:-0.4px; line-height:1; color:#fff; }
+  header .sub { font-size:7.6px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:#CFE0C9; margin-top:3px; }
+  header .meta { text-align:right; font-size:8.4px; line-height:1.6; color:#D7E0D2; }
+  header .meta .mono { font-family:var(--font-mono); color:#EDE8DC; }
+  header .meta .vet { font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#CFE0C9; font-size:7.6px; margin-top:3px; }
+
+  /* thin gold seam under header */
+  .seam { height:3px; background:var(--harvest); }
+
+  /* BODY */
+  .body { flex:1; padding:0.55in 0.75in 0.3in; }
+  .date { font-size:10.5px; color:var(--stone); margin-bottom:18px; }
+  .recipient { font-size:10.5px; line-height:1.55; margin-bottom:18px; color:var(--pine); }
+  .salutation { margin-bottom:11px; }
+  .body p { margin:0 0 11px; max-width:6.2in; }
+  .sample { color:var(--stone); }
+  .signoff { margin-top:22px; }
+  .signoff .name { font-family:var(--font-display); font-size:13px; font-weight:600; color:var(--pine); margin-top:30px; }
+  .signoff .title { font-size:9.6px; color:var(--forest); font-weight:600; }
+
+  /* FOOTER */
+  footer { border-top:1px solid var(--whisper-strong); padding:9px 0.75in 0.28in; display:flex; justify-content:space-between; align-items:center; gap:14px; font-size:8.4px; color:var(--stone); }
+  footer .left { line-height:1.6; }
+  footer .left .mono { font-family:var(--font-mono); color:var(--pine); }
+  footer .right { text-align:right; }
+  footer .right .seal { font-family:var(--font-display); font-size:11px; color:var(--forest); font-weight:600; }
+  footer .right .vet { font-weight:600; letter-spacing:0.1em; text-transform:uppercase; font-size:7.6px; }
+
+  @media print {
+    html, body { background:#fff; }
+    .page { width:auto; height:auto; min-height:0; margin:0; overflow:visible; }
+    @page { size:Letter; margin:0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M17 6 L28 16" stroke="#f7f5f0" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M17 6 L6 16" stroke="#f7f5f0" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M6 23 H28" stroke="#b08a2e" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="17" cy="6" r="2.1" fill="#f7f5f0"/>
+      </svg>
+      <div>
+        <div class="name">Watchpost</div>
+        <div class="sub">Supportive Housing</div>
+      </div>
+    </div>
+    <div class="meta">
+      <!-- EDIT: add phone line when a public number exists -->
+      <span class="mono">contract@watchposthousing.com</span><br>
+      <span class="mono">watchposthousing.com</span><br>
+      Atlanta Metro · State of Georgia
+      <div class="vet">Veteran-Led · Veteran-Delivered</div>
+    </div>
+  </header>
+  <div class="seam"></div>
+
+  <div class="body">
+    <!-- EDIT everything below this line: this is sample letter content. -->
+    <div class="date">June 25, 2026</div>
+
+    <div class="recipient">
+      Recipient Name, Title<br>
+      Organization<br>
+      Street Address<br>
+      City, GA ZIP
+    </div>
+
+    <p class="salutation">Dear [Name],</p>
+
+    <p class="sample">[Body of your letter goes here. Watchpost Supportive Housing is a veteran-led provider of supportive housing services for veterans across the Atlanta metropolitan area and the State of Georgia. Use this space for partnership proposals, referral coordination, program inquiries, or correspondence with housing authorities, the VA, and community partners.]</p>
+
+    <p class="sample">[Keep the tone warm, plain, and specific — the way the brand speaks. State only what is true; reference certifications as in-process where applicable.]</p>
+
+    <div class="signoff">
+      Respectfully,
+      <!-- EDIT: signer -->
+      <div class="name">Della Henry</div>
+      <div class="title">Founder &amp; Chief Executive Officer</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="left">
+      Watchpost Supportive Housing, LLC · Georgia<br>
+      <span class="mono">contract@watchposthousing.com · watchposthousing.com</span>
+    </div>
+    <div class="right">
+      <div class="seal">A place to land for those who served.</div>
+      <div class="vet">Veteran-Led · Veteran-Delivered</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

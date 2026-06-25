@@ -1,0 +1,136 @@
+---
+import { nav } from "../config/company";
+import Brandmark from "./Brandmark.astro";
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+---
+
+<header class="sticky top-0 z-40 border-b border-whisper bg-sand/90 backdrop-blur-sm">
+  <div class="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+    <a href="/" class="rounded-md no-underline" aria-label="Watchpost Supportive Housing, home">
+      <Brandmark />
+    </a>
+
+    <!-- Desktop nav -->
+    <nav aria-label="Primary" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                class:list={[
+                  "whitespace-nowrap rounded-md px-2.5 py-2 text-[0.9rem] font-medium no-underline transition-colors xl:px-3 xl:text-[0.95rem]",
+                  isActive(item.href)
+                    ? "text-forest"
+                    : "text-pine/80 hover:bg-sage-wash hover:text-pine",
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="ml-1.5 xl:ml-2">
+          <a
+            href="/contact"
+            class="whitespace-nowrap rounded-lg bg-forest px-3.5 py-2 text-[0.9rem] font-semibold text-linen no-underline transition-transform hover:bg-moss active:translate-y-px xl:px-4 xl:text-[0.95rem]"
+          >
+            Partner with us
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Mobile toggle -->
+    <button
+      id="menu-toggle"
+      type="button"
+      class="inline-flex items-center justify-center rounded-md p-2.5 text-pine hover:bg-sage-wash lg:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <nav
+    id="mobile-menu"
+    aria-label="Primary"
+    hidden
+    class="border-t border-whisper bg-sand lg:hidden"
+  >
+    <ul class="mx-auto flex max-w-[1180px] flex-col gap-1 px-5 py-4 sm:px-8">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              class:list={[
+                "block rounded-md px-3 py-3 text-base font-medium no-underline",
+                isActive(item.href)
+                  ? "bg-sage-wash text-forest"
+                  : "text-pine hover:bg-sage-wash",
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-2">
+        <a
+          href="/contact"
+          class="block rounded-lg bg-forest px-4 py-3 text-center text-base font-semibold text-linen no-underline"
+        >
+          Partner with us
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (open) {
+        // Move focus to the first link for keyboard users.
+        menu.querySelector<HTMLAnchorElement>("a")?.focus();
+      }
+    };
+
+    toggle.addEventListener("click", () => setOpen(menu.hidden));
+
+    // ESC closes and returns focus to the toggle.
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Close after navigating to a link.
+    menu.querySelectorAll("a").forEach((link) =>
+      link.addEventListener("click", () => setOpen(false)),
+    );
+
+    // Reset on resize up to desktop so state can't get stuck.
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+</script>

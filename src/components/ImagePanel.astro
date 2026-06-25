@@ -1,0 +1,76 @@
+---
+/**
+ * Warm placeholder panel standing in for a licensed photograph.
+ *
+ * IMAGERY SWAP: replace this component's use with a real <img> (or Astro <Image>)
+ * once licensed photography is available - homes, doorways, calm residential
+ * settings, veterans with dignity, warm natural light. Each instance carries a
+ * `caption`/alt intent below so the replacement keeps the same meaning + alt text.
+ * Until then this renders a calm, on-palette gradient with soft geometry - no
+ * external image request, nothing fabricated, no broken links.
+ *
+ * See README "Imagery swap list" for the full inventory.
+ */
+interface Props {
+  /** Plain-language description of the intended photo - also the future alt text. */
+  caption: string;
+  /** Aspect ratio utility, e.g. "aspect-[4/3]". */
+  ratio?: string;
+  /** Visual variant for subtle variety between panels. */
+  variant?: "doorway" | "home" | "community" | "calm";
+  class?: string;
+}
+const {
+  caption,
+  ratio = "aspect-[4/3]",
+  variant = "home",
+  class: className = "",
+} = Astro.props;
+
+// Each variant is a different warm composition built from the palette.
+const variants: Record<string, string> = {
+  doorway:
+    "bg-[linear-gradient(160deg,#3a5a40_0%,#2c4632_55%,#22302a_100%)]",
+  home: "bg-[linear-gradient(150deg,#4a6b50_0%,#3a5a40_60%,#2c4632_100%)]",
+  community:
+    "bg-[linear-gradient(165deg,#5b665e_0%,#3a5a40_70%,#2c4632_100%)]",
+  calm: "bg-[linear-gradient(150deg,#eaede6_0%,#cdd6cb_55%,#9fb29f_100%)]",
+};
+const isLight = variant === "calm";
+---
+
+<div
+  role="img"
+  aria-label={caption}
+  class:list={[
+    "relative overflow-hidden rounded-3xl",
+    ratio,
+    variants[variant],
+    className,
+  ]}
+>
+  <!-- soft geometric suggestion of a home/doorway; decorative only -->
+  <svg
+    class="absolute inset-0 h-full w-full opacity-[0.16]"
+    viewBox="0 0 400 300"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    <g
+      fill="none"
+      stroke={isLight ? "#22302a" : "#f7f5f0"}
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    >
+      <path d="M120 210 V120 L200 70 L280 120 V210" />
+      <path d="M170 210 v-55 h60 v55" />
+      <path d="M104 128 L200 64 L296 128" />
+    </g>
+    <circle cx="318" cy="86" r="20" fill={isLight ? "#b08a2e" : "#b08a2e"} opacity="0.5" />
+  </svg>
+  <span
+    class="absolute bottom-3 right-4 rounded-full bg-pine/25 px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-wider text-linen/85 backdrop-blur-sm"
+  >
+    Photography placeholder
+  </span>
+</div>

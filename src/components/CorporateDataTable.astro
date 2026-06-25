@@ -1,0 +1,80 @@
+---
+import { company, isPending, orRequest } from "../config/company";
+
+/**
+ * Corporate data table.
+ *
+ * PENDING handling, applied here in practice:
+ *  - Federal identifiers (UEI, CAGE) are HIDDEN entirely when pending - a blank
+ *    official code reads as unfinished. They appear only once real.
+ *  - Always-present descriptive fields render their value directly.
+ *  - Contact-style fields fall back to "Available upon request" via orRequest().
+ *
+ * The literal string "PENDING" can never reach the DOM: every value passes
+ * through isPending()/orRequest() first.
+ */
+
+// Static descriptive rows that always render.
+const baseRows: { label: string; value: string; mono?: boolean }[] = [
+  { label: "Legal entity name", value: company.legalName },
+  { label: "DBA", value: company.dba },
+  { label: "State of formation", value: company.stateOfFormation },
+  { label: "Year established", value: company.yearEstablished, mono: true },
+  { label: "Service area", value: company.serviceArea },
+  { label: "Business size", value: company.businessSize },
+];
+
+// Identifier rows: shown only when a real value exists.
+const idRows = [
+  { label: "UEI (SAM.gov)", value: company.uei },
+  { label: "CAGE code", value: company.cageCode },
+].filter((row) => !isPending(row.value));
+---
+
+<div class="overflow-hidden rounded-2xl border border-whisper bg-linen">
+  <table class="w-full border-collapse text-left text-[0.95rem]">
+    <caption class="sr-only">Corporate data for Watchpost Supportive Housing, LLC</caption>
+    <tbody>
+      {
+        baseRows.map((row) => (
+          <tr class="border-b border-whisper last:border-0">
+            <th scope="row" class="w-[44%] px-5 py-3.5 font-medium text-stone">
+              {row.label}
+            </th>
+            <td class:list={["px-5 py-3.5 text-pine", row.mono && "font-mono tnum"]}>
+              {row.value}
+            </td>
+          </tr>
+        ))
+      }
+      {
+        idRows.map((row) => (
+          <tr class="border-b border-whisper last:border-0">
+            <th scope="row" class="w-[44%] px-5 py-3.5 font-medium text-stone">
+              {row.label}
+            </th>
+            <td class="px-5 py-3.5 font-mono tnum text-pine">{row.value}</td>
+          </tr>
+        ))
+      }
+      {
+        idRows.length === 0 && (
+          <tr class="border-b border-whisper last:border-0">
+            <th scope="row" class="w-[44%] px-5 py-3.5 font-medium text-stone">
+              UEI &amp; CAGE code
+            </th>
+            <td class="px-5 py-3.5 text-pine">Available upon request</td>
+          </tr>
+        )
+      }
+      <tr>
+        <th scope="row" class="w-[44%] px-5 py-3.5 align-top font-medium text-stone">
+          Contact
+        </th>
+        <td class="px-5 py-3.5 text-pine">
+          {orRequest(company.email)}{" · "}{orRequest(company.phone)}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

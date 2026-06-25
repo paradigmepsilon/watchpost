@@ -1,0 +1,57 @@
+---
+/**
+ * Watchpost wordmark: a simple watch-point / sentinel chevron over a steady
+ * baseline (a place to land), set beside the firm name. Inline SVG so it inherits
+ * currentColor and needs no image request. Intentionally original to this site.
+ */
+interface Props {
+  class?: string;
+  /** Show the full legal-ish lockup text alongside the mark. */
+  showText?: boolean;
+}
+const { class: className = "", showText = true } = Astro.props;
+---
+
+<span class={`inline-flex items-center gap-4 ${className}`}>
+  <svg
+    width="63"
+    height="63"
+    viewBox="0 0 34 34"
+    fill="none"
+    aria-hidden="true"
+    class="shrink-0"
+  >
+    <!-- watch-point: a sheltering chevron resting on a steady ground line -->
+    <path
+      d="M17 6 L28 16"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+    />
+    <path
+      d="M17 6 L6 16"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+    />
+    <path
+      d="M6 23 H28"
+      stroke="var(--color-harvest)"
+      stroke-width="2.2"
+      stroke-linecap="round"
+    />
+    <circle cx="17" cy="6" r="2.1" fill="currentColor" />
+  </svg>
+  {
+    showText && (
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-[2.18rem] font-semibold tracking-tight text-pine">
+          Watchpost
+        </span>
+        <span class="text-[0.98rem] font-semibold uppercase tracking-[0.2em] text-stone">
+          Supportive Housing
+        </span>
+      </span>
+    )
+  }
+</span>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="120" viewBox="0 0 520 120" role="img" aria-label="Watchpost Supportive Housing">
+  <title>Watchpost Supportive Housing — horizontal lockup, reversed for dark grounds</title>
+  <!-- Reversed lockup for Moss/Forest/photo grounds. Strokes + wordmark in Sand; baseline stays Harvest Gold. -->
+  <g transform="translate(8 30)">
+    <g transform="scale(1.7)">
+      <path d="M17 6 L28 16" stroke="#f7f5f0" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M17 6 L6 16" stroke="#f7f5f0" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M6 23 H28" stroke="#b08a2e" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="17" cy="6" r="2.1" fill="#f7f5f0"/>
+    </g>
+  </g>
+  <g transform="translate(108 0)">
+    <text x="0" y="58"
+      font-family="'Fraunces', Georgia, 'Times New Roman', serif"
+      font-size="44" font-weight="600" letter-spacing="-0.5"
+      fill="#f7f5f0">Watchpost</text>
+    <text x="2" y="84"
+      font-family="'Source Sans 3', system-ui, sans-serif"
+      font-size="15" font-weight="600" letter-spacing="3"
+      fill="#c9cfca">SUPPORTIVE HOUSING</text>
+  </g>
+</svg>

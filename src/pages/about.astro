@@ -1,0 +1,93 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+import Picture from "../components/Picture.astro";
+import { company } from "../config/company";
+---
+
+<Layout route="/about">
+  <Section tone="sand" width="narrow">
+    <Eyebrow>About Watchpost</Eyebrow>
+    <h1 class="mt-6 text-[clamp(2.1rem,4.5vw,3rem)] font-semibold">
+      A new firm, built on real operating experience.
+    </h1>
+    <p class="mt-5 text-lg text-stone">
+      Watchpost Supportive Housing, LLC is a {company.stateOfFormation}-formed company
+      established in {company.yearEstablished}. We are a new entity, and we say so
+      plainly. What stands behind us is a decade-plus foundation in residential property
+      management and the lived experience of a service-disabled veteran.
+    </p>
+  </Section>
+
+  <!-- Principal -->
+  <Section tone="linen">
+    <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+      <div class="reveal">
+        <Picture
+          name="founder-della"
+          width={1000}
+          height={1339}
+          ratio="aspect-[3/4]"
+          alt={`${company.principal.name}, ${company.principal.title} of ${company.dba}`}
+        />
+        <div class="mt-6">
+          <p class="font-display text-2xl font-semibold text-pine">{company.principal.name}</p>
+          <p class="mt-1 text-[0.95rem] font-semibold uppercase tracking-[0.14em] text-harvest-deep">
+            {company.principal.title}
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <Eyebrow>The principal</Eyebrow>
+        <p class="mt-6 max-w-[60ch] text-lg text-stone">
+          {company.principal.summary} That foundation, spanning tenant screening, lease
+          compliance, property maintenance, vendor management, and regulatory
+          navigation, is the operational backbone Watchpost brings to veteran
+          supportive housing.
+        </p>
+
+        <h2 class="mt-9 text-[1.2rem] font-semibold text-pine">Experience &amp; credentials</h2>
+        <ul class="mt-4 space-y-3">
+          {
+            company.principal.facts.map((fact) => (
+              <li class="flex items-start gap-3 text-stone">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-harvest" aria-hidden="true" />
+                <span>{fact}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 max-w-[60ch] text-[0.9rem] text-stone">
+          Credentials marked "in progress" are actively being pursued and are not yet
+          conferred.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- New-entity transparency -->
+  <Section tone="wash" width="narrow">
+    <div class="rounded-2xl border border-whisper bg-linen p-7">
+      <h2 class="text-[1.3rem] font-semibold text-pine">Where we are today</h2>
+      <p class="mt-4 text-stone">
+        As a newly established firm, Watchpost does not claim a history of program
+        operations or a count of veterans served. Our past performance reflects the
+        principal's individual professional experience in residential real estate. We
+        are building toward VA-funded supportive-housing service contracts, and we
+        represent our certifications, registrations, and positioning honestly. See the
+        <a href="/corporate-data" class="font-medium text-forest underline">Corporate Data</a>
+        page for current standing.
+      </p>
+    </div>
+  </Section>
+
+  <Section tone="sand" width="narrow" class="text-center">
+    <h2 class="text-[clamp(1.6rem,3vw,2.1rem)] font-semibold">Start a conversation.</h2>
+    <div class="mt-8 flex justify-center">
+      <Button href="/contact">Start a partner inquiry</Button>
+    </div>
+  </Section>
+</Layout>

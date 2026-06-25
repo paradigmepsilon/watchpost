@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Watchpost Supportive Housing — Capability Statement</title>
+<!--
+  WSH Capability Statement — print-ready, on-brand, 1 page (US Letter).
+  HOW TO USE:
+    1. Edit the facts in the spots marked EDIT below (UEI/CAGE/POC when issued).
+    2. Open in Chrome/Edge → Print → "Save as PDF" → margins: Default, Background graphics: ON.
+    3. Hand the PDF to contracting officers, PHAs, VA program staff, prime contractors.
+  Brand: matches the live WSH site (Forest #3A5A40, Harvest Gold #B08A2E, Fraunces + Source Sans 3).
+  HONESTY RULE: certification statuses below are stated exactly. Do not upgrade them.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,600&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand:#F7F5F0; --linen:#FFFFFF; --sage:#EAEDE6;
+    --pine:#22302A; --stone:#5B665E;
+    --forest:#3A5A40; --moss:#2C4632; --harvest:#B08A2E; --harvest-deep:#8F6F22;
+    --whisper:rgba(34,48,42,0.10); --whisper-strong:rgba(34,48,42,0.16);
+    --font-display:"Fraunces", Georgia, serif;
+    --font-sans:"Source Sans 3", system-ui, sans-serif;
+    --font-mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body {
+    font-family:var(--font-sans); color:var(--pine); background:#e7e4dc;
+    font-size:10.2px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  }
+  .page {
+    width:8.5in; height:10.92in; margin:0 auto; background:var(--sand);
+    padding:0.52in 0.6in 0.4in; position:relative; overflow:hidden;
+  }
+  .eyebrow {
+    font-size:8.2px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--harvest-deep); margin:0 0 4px;
+  }
+  .rule { height:2px; width:34px; background:var(--harvest); border:0; border-radius:2px; margin:0 0 7px; }
+  h1,h2,h3 { font-family:var(--font-display); color:var(--pine); margin:0; line-height:1.1; font-weight:560; letter-spacing:-0.01em; }
+  .mono { font-family:var(--font-mono); }
+  .tnum { font-variant-numeric:tabular-nums; }
+
+  /* Header */
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; padding-bottom:14px; border-bottom:1.5px solid var(--whisper-strong); }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .brand svg { width:46px; height:46px; flex:0 0 auto; }
+  .brand .name { font-family:var(--font-display); font-size:25px; font-weight:600; letter-spacing:-0.5px; line-height:1; color:var(--pine); }
+  .brand .sub { font-size:9px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:var(--stone); margin-top:3px; }
+  .doc-title { text-align:right; }
+  .doc-title .kicker { font-size:8.2px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--harvest-deep); }
+  .doc-title h1 { font-size:19px; margin-top:2px; }
+  .doc-title .vet { font-size:8.6px; font-weight:600; letter-spacing:0.06em; color:var(--stone); margin-top:4px; }
+
+  /* Intro */
+  .intro { margin:11px 0 2px; font-size:10.4px; line-height:1.5; max-width:6.4in; }
+  .intro strong { color:var(--forest); }
+
+  /* Two-column body */
+  .grid { display:grid; grid-template-columns:1.55fr 1fr; gap:20px; margin-top:10px; }
+  section { margin-bottom:11px; }
+  .col-right section:first-child { margin-top:0; }
+
+  ul.comp { list-style:none; margin:0; padding:0; }
+  ul.comp li { position:relative; padding:3px 0 3px 15px; border-bottom:1px solid var(--whisper); font-size:10px; }
+  ul.comp li:last-child { border-bottom:0; }
+  ul.comp li::before { content:""; position:absolute; left:0; top:9px; width:7px; height:2px; background:var(--harvest); border-radius:2px; }
+  ul.comp li b { font-weight:700; }
+
+  .diffs { display:grid; gap:6px; }
+  .diff { background:var(--linen); border:1px solid var(--whisper); border-radius:9px; padding:7px 9px; box-shadow:0 1px 2px rgba(34,48,42,0.04); }
+  .diff b { display:block; font-size:9.6px; font-weight:700; color:var(--pine); margin-bottom:1px; }
+  .diff span { font-size:9px; color:var(--stone); line-height:1.4; }
+
+  /* Codes / certs tables */
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:3.5px 0; border-bottom:1px solid var(--whisper); vertical-align:top; }
+  th { font-size:8px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--stone); }
+  td { font-size:9.4px; }
+  .naics td:first-child { width:62px; }
+  .badge { font-size:8.2px; font-weight:600; color:var(--stone); white-space:nowrap; }
+  .badge.eligible { color:var(--forest); }
+
+  .datacard { background:var(--sage); border:1px solid var(--whisper); border-radius:9px; padding:9px 11px; }
+  .datacard .row { display:flex; justify-content:space-between; gap:8px; padding:2.5px 0; border-bottom:1px solid var(--whisper); font-size:9.2px; }
+  .datacard .row:last-child { border-bottom:0; }
+  .datacard .row span:first-child { color:var(--stone); font-weight:600; }
+  .datacard .row span:last-child { text-align:right; }
+
+  /* Footer */
+  footer { margin-top:14px; background:var(--moss); color:var(--sand); border-radius:10px; padding:11px 14px; display:flex; justify-content:space-between; align-items:center; gap:14px; }
+  footer .c { font-size:9.4px; line-height:1.5; }
+  footer .c b { color:#fff; }
+  footer a { color:#E8E4DA; text-decoration:none; }
+  footer .seal { text-align:right; font-size:8.4px; letter-spacing:0.12em; text-transform:uppercase; color:#CFE0C9; }
+
+  @media print {
+    html, body { background:#fff; }
+    /* In print, @page owns the margins; the sheet box stops being a fixed-size element
+       so it can't spill a second page. Content is already sized to fit one page. */
+    .page {
+      width:auto; height:auto; min-height:0; margin:0; padding:0;
+      background:#fff; box-shadow:none; overflow:visible;
+    }
+    @page { size:Letter; margin:0.45in 0.5in; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="brand">
+      <!-- sentinel mark -->
+      <svg viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M17 6 L28 16" stroke="#22302a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M17 6 L6 16" stroke="#22302a" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M6 23 H28" stroke="#b08a2e" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="17" cy="6" r="2.1" fill="#22302a"/>
+      </svg>
+      <div>
+        <div class="name">Watchpost</div>
+        <div class="sub">Supportive Housing</div>
+      </div>
+    </div>
+    <div class="doc-title">
+      <div class="kicker">Capability Statement</div>
+      <h1>Veteran Supportive Housing</h1>
+      <div class="vet">Veteran-led, veteran-delivered · Georgia</div>
+    </div>
+  </header>
+
+  <p class="intro">
+    <strong>Watchpost Supportive Housing, LLC</strong> is a veteran-led provider of supportive
+    housing services for veterans across the Atlanta metropolitan area and the State of Georgia.
+    Founded by a service-disabled veteran with more than a decade of hands-on residential property
+    management experience, Watchpost brings an operations-first foundation to HUD-VASH, VA Grant and
+    Per Diem, SSVF, and Housing Choice Voucher work — <em>a place to land for those who served.</em>
+  </p>
+
+  <div class="grid">
+    <!-- LEFT -->
+    <div class="col-left">
+      <section>
+        <p class="eyebrow">Core Competencies</p>
+        <hr class="rule" />
+        <ul class="comp">
+          <li><b>HUD-VASH Voucher Property Management</b> — HQS-compliant housing for VA-referred veterans; voucher administration, inspections, and tenancy support alongside VA case management.</li>
+          <li><b>Grant &amp; Per Diem (GPD) Transitional Housing</b> — transitional housing under the VA per-diem model (bridge, low-demand, and clinical-treatment program designs).</li>
+          <li><b>Supportive Services for Veteran Families (SSVF)</b> — rapid re-housing and homelessness prevention for very low-income veteran households.</li>
+          <li><b>Veteran Case Management &amp; Service Coordination</b> — trauma-informed benefits navigation, employment referral, and behavioral-health linkage.</li>
+          <li><b>Property Management for Veteran-Designated Housing</b> — site management, maintenance coordination, lease compliance, and tenant relations.</li>
+          <li><b>Section 8 Housing Choice Voucher Administration</b> — eligibility, rent reasonableness, and HQS inspection coordination with metro-Atlanta PHAs.</li>
+        </ul>
+      </section>
+
+      <section>
+        <p class="eyebrow">Differentiators</p>
+        <hr class="rule" />
+        <div class="diffs">
+          <div class="diff"><b>Veteran-Led, Veteran-Delivered</b><span>Lived experience as a service-disabled veteran shapes how programs are designed and delivered — trust civilian-only providers rarely match.</span></div>
+          <div class="diff"><b>Residential Operations Foundation</b><span>10+ years of hands-on residential property management — operational depth that veterans-services-only providers often lack.</span></div>
+          <div class="diff"><b>Triple-Stacked Set-Aside Eligibility</b><span>SDVOSB, WOSB / EDWOSB, and 8(a) eligibility position Watchpost across three federal set-aside pools. (Certifications in application — see status at right.)</span></div>
+          <div class="diff"><b>Atlanta Metro Familiarity</b><span>Working familiarity with Atlanta, Marietta, Fulton, DeKalb, and Douglas County housing authorities, the Atlanta VA Healthcare System, and the regional VSO ecosystem.</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-right">
+      <section>
+        <p class="eyebrow">Corporate Data</p>
+        <hr class="rule" />
+        <div class="datacard">
+          <div class="row"><span>Legal name</span><span>Watchpost Supportive Housing, LLC</span></div>
+          <div class="row"><span>Business type</span><span>Small business (per NAICS)</span></div>
+          <div class="row"><span>Formation</span><span>Georgia · 2026</span></div>
+          <div class="row"><span>Service area</span><span>Georgia; focus Atlanta MSA</span></div>
+          <!-- EDIT: replace "Available upon request" with real values once issued. NEVER invent. -->
+          <div class="row"><span>UEI</span><span class="mono">Available upon request</span></div>
+          <div class="row"><span>CAGE</span><span class="mono">Available upon request</span></div>
+          <div class="row"><span>Email</span><span>contract@watchposthousing.com</span></div>
+          <div class="row"><span>Web</span><span>watchposthousing.com</span></div>
+        </div>
+      </section>
+
+      <section>
+        <p class="eyebrow">NAICS Codes</p>
+        <hr class="rule" />
+        <table class="naics">
+          <tr><td class="mono tnum"><b>624229</b></td><td><b>Other Community Housing Services</b> (primary)</td></tr>
+          <tr><td class="mono tnum">531311</td><td>Residential Property Managers</td></tr>
+          <tr><td class="mono tnum">624310</td><td>Vocational Rehabilitation Services</td></tr>
+          <tr><td class="mono tnum">624221</td><td>Temporary Shelters</td></tr>
+          <tr><td class="mono tnum">624190</td><td>Other Individual &amp; Family Services</td></tr>
+          <tr><td class="mono tnum">561110</td><td>Office Administrative Services</td></tr>
+        </table>
+      </section>
+
+      <section>
+        <p class="eyebrow">Certifications &amp; Status</p>
+        <hr class="rule" />
+        <table>
+          <tr><td>SDVOSB (SBA VetCert)</td><td class="badge">In process</td></tr>
+          <tr><td>WOSB / EDWOSB (SBA)</td><td class="badge">In process</td></tr>
+          <tr><td>8(a) Business Development</td><td class="badge eligible">Eligible</td></tr>
+          <tr><td>HUBZone</td><td class="badge">In process</td></tr>
+          <tr><td>VA VIP Registration</td><td class="badge">In process</td></tr>
+          <tr><td>Georgia DVBE</td><td class="badge">In process</td></tr>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <div class="c">
+      <b>Della Henry</b>, Founder &amp; CEO — Service-Disabled Veteran<br>
+      contract@watchposthousing.com · <a href="https://www.watchposthousing.com">watchposthousing.com</a>
+    </div>
+    <div class="seal">
+      Watchpost Supportive Housing<br>Veteran-Led · Veteran-Delivered
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

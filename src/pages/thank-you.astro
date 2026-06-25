@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+---
+
+<Layout route="/thank-you" noindex={true}>
+  <Section tone="sand" width="narrow" class="text-center">
+    <div class="mx-auto max-w-[48ch]">
+      <Eyebrow class="items-center">Thank you</Eyebrow>
+      <h1 class="mt-6 text-[clamp(2rem,4vw,2.8rem)] font-semibold">
+        Your message is on its way.
+      </h1>
+      <p class="mt-5 text-lg text-stone">
+        Thank you for reaching out to Watchpost Supportive Housing. We typically respond
+        within two business days. If your message didn't open in an email window, you can
+        reach us directly using the details on our contact page.
+      </p>
+      <div class="mt-9 flex flex-wrap justify-center gap-4">
+        <Button href="/">Return home</Button>
+        <Button href="/contact" variant="secondary">Back to contact</Button>
+      </div>
+    </div>
+  </Section>
+</Layout>

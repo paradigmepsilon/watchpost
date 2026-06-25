@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 34 34" role="img" aria-label="Watchpost Supportive Housing icon, single color">
+  <title>Watchpost Supportive Housing — single-color mark</title>
+  <!-- One-color version (uses currentColor). For stamps, embroidery, fax, single-ink print, engraving. -->
+  <path d="M17 6 L28 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M17 6 L6 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M6 23 H28" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="17" cy="6" r="2.1" fill="currentColor"/>
+</svg>

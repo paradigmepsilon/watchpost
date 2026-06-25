@@ -1,0 +1,173 @@
+---
+import { company, FORM_ENDPOINT, isPending } from "../config/company";
+import Button from "./Button.astro";
+
+/**
+ * Partner-inquiry form.
+ *
+ * Current behavior: no third-party account is wired yet, so the form composes a
+ * mailto: to the WSH address (graceful, swap-ready). When a dedicated, isolated
+ * form backend is created (its own account - e.g. Web3Forms / Formspree), set
+ * PUBLIC_FORM_ENDPOINT and the form will POST there instead. Swapping is a single
+ * config change; the markup below already includes a honeypot and a redirect
+ * field for that path.
+ *
+ * No PII is stored by this site. Submissions go straight to the WSH inbox (or the
+ * external backend) - nothing is persisted in the repo or any local store.
+ *
+ * TODO (future, NOT implemented): emit a contact-submission ROLLUP METRIC to the
+ * internal operations system. COUNT + timestamp only - never any PII (no name,
+ * organization, email, or message contents). Would run server/edge-side if ever
+ * added, to keep any credential off this static client. No-op today.
+ */
+
+const hasBackend = !isPending(FORM_ENDPOINT) && FORM_ENDPOINT !== "";
+// When a backend exists we POST to it; otherwise the script composes a mailto.
+const action = hasBackend ? FORM_ENDPOINT : "#";
+const mailto = isPending(company.email) ? "" : company.email;
+const thankYou = new URL("/thank-you", company.url).href;
+---
+
+<form
+  id="inquiry-form"
+  class="grid gap-5"
+  method={hasBackend ? "POST" : "GET"}
+  action={action}
+  data-mailto={mailto}
+  novalidate
+>
+  {hasBackend && <input type="hidden" name="redirect" value={thankYou} />}
+
+  <!-- Honeypot: hidden from people, tempting to bots. Submissions with this
+       field filled are dropped by the backend (and ignored by the mailto path). -->
+  <div class="sr-only" aria-hidden="true">
+    <label for="company-website">Do not fill this field</label>
+    <input id="company-website" type="text" name="botcheck" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div class="grid gap-2">
+      <label for="name" class="text-[0.9rem] font-medium text-pine">
+        Name <span class="text-harvest-deep">*</span>
+      </label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        class="rounded-lg border border-whisper-strong bg-linen px-4 py-3 text-pine placeholder:text-stone/60 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/30"
+      />
+    </div>
+
+    <div class="grid gap-2">
+      <label for="organization" class="text-[0.9rem] font-medium text-pine">
+        Organization <span class="text-harvest-deep">*</span>
+      </label>
+      <input
+        id="organization"
+        name="organization"
+        type="text"
+        required
+        autocomplete="organization"
+        class="rounded-lg border border-whisper-strong bg-linen px-4 py-3 text-pine placeholder:text-stone/60 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/30"
+      />
+    </div>
+  </div>
+
+  <div class="grid gap-2">
+    <label for="email" class="text-[0.9rem] font-medium text-pine">
+      Email <span class="text-harvest-deep">*</span>
+    </label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      class="rounded-lg border border-whisper-strong bg-linen px-4 py-3 text-pine placeholder:text-stone/60 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/30"
+    />
+  </div>
+
+  <div class="grid gap-2">
+    <label for="message" class="text-[0.9rem] font-medium text-pine">
+      How can we help? <span class="text-harvest-deep">*</span>
+    </label>
+    <textarea
+      id="message"
+      name="message"
+      rows="5"
+      required
+      class="resize-y rounded-lg border border-whisper-strong bg-linen px-4 py-3 text-pine placeholder:text-stone/60 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/30"
+    ></textarea>
+  </div>
+
+  <p id="form-error" role="alert" class="hidden text-[0.9rem] font-medium text-harvest-deep"></p>
+
+  <div class="flex flex-wrap items-center gap-4 pt-1">
+    <Button type="submit">Send inquiry</Button>
+    <p class="text-[0.85rem] text-stone">We typically respond within two business days.</p>
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById("inquiry-form") as HTMLFormElement | null;
+  const errorEl = document.getElementById("form-error");
+
+  if (form) {
+    const usesMailto = form.getAttribute("action") === "#";
+    const mailto = form.dataset.mailto || "";
+
+    form.addEventListener("submit", (e) => {
+      // Native validity check first (form has novalidate so we control messaging).
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        const firstInvalid = form.querySelector<HTMLInputElement>(":invalid");
+        if (errorEl) {
+          errorEl.textContent = "Please complete the required fields with a valid email.";
+          errorEl.classList.remove("hidden");
+        }
+        firstInvalid?.focus();
+        return;
+      }
+
+      // Honeypot tripped - silently drop.
+      const bot = form.querySelector<HTMLInputElement>('input[name="botcheck"]');
+      if (bot && bot.value) {
+        e.preventDefault();
+        return;
+      }
+
+      if (usesMailto) {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get("name") || "");
+        const org = String(data.get("organization") || "");
+        const email = String(data.get("email") || "");
+        const message = String(data.get("message") || "");
+
+        const subject = `Partner inquiry from ${org || name}`;
+        const body = [
+          `Name: ${name}`,
+          `Organization: ${org}`,
+          `Email: ${email}`,
+          "",
+          message,
+        ].join("\n");
+
+        if (!mailto) {
+          if (errorEl) {
+            errorEl.textContent =
+              "Our inbox is being finalized. Please reach us via the contact details listed on this page.";
+            errorEl.classList.remove("hidden");
+          }
+          return;
+        }
+
+        window.location.href =
+          `mailto:${mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      }
+      // If a real backend is wired (POST action), let the browser submit normally.
+    });
+  }
+</script>

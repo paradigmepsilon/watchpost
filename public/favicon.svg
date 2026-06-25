@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Watchpost Supportive Housing">
+  <rect width="64" height="64" rx="14" fill="#3a5a40"/>
+  <path d="M32 16 L48 30" stroke="#f7f5f0" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M32 16 L16 30" stroke="#f7f5f0" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M16 44 H48" stroke="#b08a2e" stroke-width="4.2" stroke-linecap="round"/>
+  <circle cx="32" cy="16" r="4" fill="#f7f5f0"/>
+</svg>

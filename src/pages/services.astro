@@ -1,0 +1,70 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+import Picture from "../components/Picture.astro";
+import ProgramBlock from "../components/ProgramBlock.astro";
+import { programs } from "../config/company";
+---
+
+<Layout route="/services">
+  <!-- Hero bar with image -->
+  <section class="bg-sand">
+    <div
+      class="mx-auto grid max-w-[1180px] items-center gap-12 px-5 py-[clamp(3.5rem,7vw,6.5rem)] sm:px-8 lg:grid-cols-[1fr_1fr]"
+    >
+      <div>
+        <Eyebrow>Programs &amp; Services</Eyebrow>
+        <h1 class="mt-6 text-[clamp(2.1rem,4.5vw,3rem)] font-semibold">
+          Supportive housing across the veteran continuum.
+        </h1>
+        <p class="mt-5 max-w-[52ch] text-lg text-stone">
+          Watchpost Supportive Housing combines property operations with veteran-centered
+          service coordination. Each program below describes the federal model and our role
+          within it, delivered with a trauma-informed approach.
+        </p>
+        <div class="mt-9">
+          <Button href="/contact">Start a partner inquiry</Button>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <Picture
+          name="services-hero"
+          width={1600}
+          height={893}
+          ratio="aspect-[16/10] lg:aspect-[4/3]"
+          eager={true}
+          alt="A housing case worker in warm conversation with a military veteran across a table in a bright community office"
+        />
+      </div>
+    </div>
+  </section>
+
+  <Section tone="linen">
+    {
+      programs.map((program, index) => (
+        <ProgramBlock
+          slug={program.slug}
+          name={program.name}
+          body={program.body}
+          imageAlt={program.imageAlt}
+          index={index}
+        />
+      ))
+    }
+  </Section>
+
+  <Section tone="wash" width="narrow" class="text-center">
+    <h2 class="text-[clamp(1.6rem,3vw,2.1rem)] font-semibold">
+      Exploring a program partnership?
+    </h2>
+    <p class="mt-4 text-lg text-stone">
+      Tell us about your program and the veterans you serve.
+    </p>
+    <div class="mt-8 flex justify-center">
+      <Button href="/contact">Start a partner inquiry</Button>
+    </div>
+  </Section>
+</Layout>

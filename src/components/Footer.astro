@@ -1,0 +1,74 @@
+---
+import { company, nav, isPending } from "../config/company";
+
+interface Props {
+  year: number;
+}
+const { year } = Astro.props;
+---
+
+<footer class="mt-20 bg-moss text-linen">
+  <div class="mx-auto max-w-[1180px] px-5 py-14 sm:px-8">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <p class="font-display text-xl font-semibold">{company.dba}</p>
+        <p class="mt-3 max-w-xs text-[0.95rem] leading-relaxed text-linen/75">
+          {company.tagline}
+        </p>
+        <p class="mt-4 text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-harvest">
+          Veteran-led · Veteran-delivered
+        </p>
+      </div>
+
+      <nav aria-label="Footer">
+        <p class="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-linen/55">
+          Explore
+        </p>
+        <ul class="mt-3 space-y-2">
+          {
+            nav.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-[0.95rem] text-linen/85 no-underline hover:text-linen hover:underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <p class="text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-linen/55">
+          Contact
+        </p>
+        <ul class="mt-3 space-y-2 text-[0.95rem] text-linen/85">
+          <li>
+            <span class="text-linen/55">Email:</span>{" "}
+            {
+              isPending(company.email) ? (
+                <span>Available upon request</span>
+              ) : (
+                <a href={`mailto:${company.email}`} class="text-linen/85 no-underline hover:text-linen hover:underline">
+                  {company.email}
+                </a>
+              )
+            }
+          </li>
+          <li><span class="text-linen/55">Service area:</span> {company.serviceArea}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-linen/15 pt-6">
+      <p class="text-[0.82rem] leading-relaxed text-linen/65">
+        &copy; {year} {company.legalName}. A {company.stateOfFormation}-formed small business.
+        Certifications referenced on this site are in application or planned; see the
+        <a href="/corporate-data" class="text-linen/85 underline hover:text-linen">Corporate Data</a>
+        page for current standing.
+      </p>
+    </div>
+  </div>
+</footer>

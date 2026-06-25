@@ -1,0 +1,36 @@
+---
+/**
+ * Polymorphic button: renders an <a> when `href` is provided, else a <button>.
+ * Primary = forest fill; secondary = outline ghost. No glow, no gradient.
+ */
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary";
+  type?: "button" | "submit";
+  class?: string;
+}
+
+const { href, variant = "primary", type = "button", class: className = "" } = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-[0.98rem] font-semibold no-underline transition-transform transition-colors active:translate-y-px min-h-[44px]";
+
+const variants = {
+  primary: "bg-forest text-linen hover:bg-moss",
+  secondary: "border border-whisper-strong bg-linen text-forest hover:bg-sage-wash",
+};
+
+const cls = `${base} ${variants[variant]} ${className}`;
+---
+
+{
+  href ? (
+    <a href={href} class={cls}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={cls}>
+      <slot />
+    </button>
+  )
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Watchpost Supportive Housing - A place to land for those who served.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a5a40"/>
+      <stop offset="0.6" stop-color="#2c4632"/>
+      <stop offset="1" stop-color="#22302a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- faint home/doorway geometry, decorative -->
+  <g fill="none" stroke="#f7f5f0" stroke-width="3" opacity="0.10" stroke-linejoin="round">
+    <path d="M880 470 V300 L1010 215 L1140 300 V470"/>
+    <path d="M965 470 v-95 h90 v95"/>
+    <path d="M858 312 L1010 205 L1162 312"/>
+  </g>
+
+  <!-- brandmark -->
+  <g transform="translate(96,96)">
+    <path d="M40 8 L78 46" stroke="#f7f5f0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M40 8 L2 46" stroke="#f7f5f0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M2 74 H78" stroke="#b08a2e" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="40" cy="8" r="6" fill="#f7f5f0"/>
+  </g>
+  <text x="200" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#f7f5f0">Watchpost</text>
+  <text x="200" y="186" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="4" fill="#cdd6cb">SUPPORTIVE HOUSING</text>
+
+  <text x="96" y="360" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="700" fill="#f7f5f0">A place to land</text>
+  <text x="96" y="438" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="700" fill="#f7f5f0">for those who served.</text>
+
+  <rect x="96" y="498" width="64" height="4" rx="2" fill="#b08a2e"/>
+  <text x="96" y="556" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#cdd6cb">Veteran-led supportive housing · Atlanta metro &amp; the State of Georgia</text>
+</svg>

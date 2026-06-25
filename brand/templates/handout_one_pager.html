@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Watchpost Supportive Housing — Partner & Referral Handout</title>
+<!--
+  WSH One-Page Handout — for referral & community partners
+  (VA case managers, PHA staff, VSOs, landlords, community orgs).
+  HOW TO USE:
+    1. Edit the spots marked EDIT below (phone when issued; swap the hero image if desired).
+    2. Open in Chrome/Edge → Print → "Save as PDF" → Background graphics: ON.
+  Brand matches the live WSH site. Warmer/human register than the capability statement.
+  HONESTY RULE: nothing here claims awarded contracts or active certifications.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand:#F7F5F0; --linen:#FFFFFF; --sage:#EAEDE6;
+    --pine:#22302A; --stone:#5B665E;
+    --forest:#3A5A40; --moss:#2C4632; --forest-soft:#4A6B50;
+    --harvest:#B08A2E; --harvest-deep:#8F6F22;
+    --whisper:rgba(34,48,42,0.10); --whisper-strong:rgba(34,48,42,0.16);
+    --font-display:"Fraunces", Georgia, serif;
+    --font-sans:"Source Sans 3", system-ui, sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; }
+  body { font-family:var(--font-sans); color:var(--pine); background:#e7e4dc; font-size:11px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .page { width:8.5in; height:10.92in; margin:0 auto; background:var(--sand); position:relative; overflow:hidden; display:flex; flex-direction:column; }
+
+  .eyebrow { font-size:9px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--harvest-deep); margin:0 0 5px; }
+  .rule { height:2px; width:38px; background:var(--harvest); border:0; border-radius:2px; margin:0 0 9px; }
+  h1,h2,h3 { font-family:var(--font-display); color:var(--pine); margin:0; line-height:1.08; font-weight:560; letter-spacing:-0.01em; }
+
+  /* HERO — split: left text on forest, right warm panel */
+  .hero { display:grid; grid-template-columns:1.32fr 1fr; min-height:2.55in; }
+  .hero .left { background:var(--forest); color:var(--sand); padding:0.5in 0.42in 0.42in 0.6in; display:flex; flex-direction:column; justify-content:center; }
+  .hero .brand { display:flex; align-items:center; gap:11px; margin-bottom:16px; }
+  .hero .brand svg { width:40px; height:40px; }
+  .hero .brand .name { font-family:var(--font-display); font-size:22px; font-weight:600; letter-spacing:-0.5px; line-height:1; color:#fff; }
+  .hero .brand .sub { font-size:8.4px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:#CFE0C9; margin-top:3px; }
+  .hero h1 { color:#fff; font-size:30px; font-weight:600; line-height:1.05; }
+  .hero .tag { font-family:var(--font-display); font-style:italic; font-size:14px; color:#E4DFD3; margin-top:9px; }
+  .hero .pos { font-size:10.5px; color:#D7E0D2; margin-top:11px; max-width:3.5in; line-height:1.5; }
+  .hero .right { background:var(--sage); position:relative; overflow:hidden; }
+  /* EDIT: to use a photo, set background:url('...') center/cover on .hero .right and delete the texture below. */
+  .hero .right::before { content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(120% 90% at 80% 15%, rgba(58,90,64,0.10), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(176,138,46,0.06) 0 12px, transparent 12px 26px);
+  }
+  .hero .right .seal { position:absolute; right:0.34in; bottom:0.3in; text-align:right; font-size:8.4px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--stone); }
+  .hero .right .seal b { display:block; color:var(--forest); font-family:var(--font-display); font-size:13px; letter-spacing:0; text-transform:none; font-weight:600; margin-bottom:2px; }
+
+  .body { padding:0.34in 0.6in 0; flex:1; }
+
+  /* What we do — zig-zag-ish 2-col list (NOT 3 equal cards) */
+  .progs { display:grid; grid-template-columns:1fr 1fr; gap:7px 22px; margin-top:2px; }
+  .prog { padding:6px 0 6px 16px; border-left:2px solid var(--harvest); }
+  .prog b { display:block; font-size:10.4px; font-weight:700; color:var(--pine); line-height:1.2; }
+  .prog span { font-size:9.4px; color:var(--stone); line-height:1.4; }
+
+  /* Who we serve / why us */
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:16px; }
+  .why { list-style:none; margin:0; padding:0; }
+  .why li { position:relative; padding:4px 0 4px 16px; font-size:10px; color:var(--pine); border-bottom:1px solid var(--whisper); }
+  .why li:last-child { border-bottom:0; }
+  .why li::before { content:""; position:absolute; left:0; top:10px; width:7px; height:2px; background:var(--harvest); border-radius:2px; }
+  .why li b { font-weight:700; }
+  .serve p { font-size:10px; color:var(--pine); margin:0 0 7px; line-height:1.5; }
+  .serve .chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+  .chip { font-size:8.6px; font-weight:600; color:var(--forest); background:var(--linen); border:1px solid var(--whisper-strong); border-radius:999px; padding:3px 9px; }
+
+  /* Partner CTA band */
+  .cta { margin:16px 0.6in 0; }
+  .ctabox { background:var(--moss); color:var(--sand); border-radius:12px; padding:14px 18px; display:grid; grid-template-columns:1.4fr 1fr; gap:18px; align-items:center; }
+  .ctabox .h { font-family:var(--font-display); font-size:16px; font-weight:600; color:#fff; line-height:1.15; }
+  .ctabox .h + p { font-size:9.6px; color:#D7E0D2; margin:5px 0 0; line-height:1.45; }
+  .ctabox .contact { font-size:10px; line-height:1.7; }
+  .ctabox .contact .lbl { font-size:8px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#A9C4A4; }
+  .ctabox .contact b { color:#fff; }
+  .ctabox .contact a { color:#EDE8DC; text-decoration:none; }
+
+  footer.foot { padding:9px 0.6in 0.3in; display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:8.6px; color:var(--stone); }
+  footer.foot .vet { font-weight:600; letter-spacing:0.1em; text-transform:uppercase; }
+
+  @media print {
+    html, body { background:#fff; }
+    .page { width:auto; height:auto; min-height:0; margin:0; overflow:visible; }
+    @page { size:Letter; margin:0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="left">
+      <div class="brand">
+        <svg viewBox="0 0 34 34" aria-hidden="true">
+          <path d="M17 6 L28 16" stroke="#f7f5f0" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M17 6 L6 16" stroke="#f7f5f0" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6 23 H28" stroke="#b08a2e" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="17" cy="6" r="2.1" fill="#f7f5f0"/>
+        </svg>
+        <div>
+          <div class="name">Watchpost</div>
+          <div class="sub">Supportive Housing</div>
+        </div>
+      </div>
+      <h1>Supportive housing<br>for those who served.</h1>
+      <div class="tag">A place to land for those who served.</div>
+      <div class="pos">A veteran-led provider of supportive housing for veterans across the Atlanta metro area and the State of Georgia.</div>
+    </div>
+    <div class="right">
+      <div class="seal"><b>Veteran-led,<br>veteran-delivered.</b>Georgia · Atlanta MSA</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+    <p class="eyebrow">What we do</p>
+    <hr class="rule" />
+    <div class="progs">
+      <div class="prog"><b>HUD-VASH Voucher Property Management</b><span>HQS-compliant homes and tenancy support for VA-referred veterans, alongside VA case management.</span></div>
+      <div class="prog"><b>Grant &amp; Per Diem (GPD) Transitional Housing</b><span>Transitional housing under the VA per-diem model — bridge, low-demand, and clinical-treatment designs.</span></div>
+      <div class="prog"><b>SSVF Rapid Re-Housing &amp; Prevention</b><span>Housing search, stabilization, and benefits connection for very low-income veteran families.</span></div>
+      <div class="prog"><b>Veteran Case Management</b><span>Trauma-informed benefits navigation, employment referral, and behavioral-health linkage.</span></div>
+      <div class="prog"><b>Property Management for Veteran Housing</b><span>Site management, maintenance, lease compliance, and tenant relations — operations-first.</span></div>
+      <div class="prog"><b>Section 8 HCV Administration</b><span>Eligibility, rent reasonableness, and HQS inspection coordination with metro-Atlanta PHAs.</span></div>
+    </div>
+
+    <div class="two">
+      <div>
+        <p class="eyebrow">Why partners choose us</p>
+        <hr class="rule" />
+        <ul class="why">
+          <li><b>Veterans serving veterans.</b> Lived experience as a service-disabled veteran shapes the work.</li>
+          <li><b>Operations foundation.</b> 10+ years of hands-on residential property management.</li>
+          <li><b>Atlanta-metro familiarity.</b> Local PHAs, the Atlanta VA, and the regional VSO network.</li>
+          <li><b>Honest &amp; compliant.</b> Trauma-informed care and a clear, by-the-book approach.</li>
+        </ul>
+      </div>
+      <div class="serve">
+        <p class="eyebrow">Who we serve</p>
+        <hr class="rule" />
+        <p>Veterans who are experiencing or at risk of homelessness, transitioning to stable housing, or using a VA or PHA voucher — and the case managers, housing authorities, and community partners who refer them.</p>
+        <div class="chips">
+          <span class="chip">VA case managers</span>
+          <span class="chip">Housing authorities</span>
+          <span class="chip">VSO partners</span>
+          <span class="chip">Landlords</span>
+          <span class="chip">Community orgs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTNER CTA -->
+  <div class="cta">
+    <div class="ctabox">
+      <div>
+        <div class="h">Refer a veteran or start a partnership.</div>
+        <p>Whether you're placing a veteran, exploring a referral relationship, or looking for a veteran-led housing operator in Georgia — let's talk.</p>
+      </div>
+      <div class="contact">
+        <div class="lbl">Contact</div>
+        <b>Della Henry</b>, Founder &amp; CEO<br>
+        <a href="mailto:contract@watchposthousing.com">contract@watchposthousing.com</a><br>
+        <a href="https://www.watchposthousing.com">watchposthousing.com</a>
+        <!-- EDIT: add phone here when a public business line exists. -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>Watchpost Supportive Housing, LLC · Georgia · Serving the Atlanta metropolitan area &amp; the State of Georgia</span>
+    <span class="vet">Veteran-Led · Veteran-Delivered</span>
+  </footer>
+
+</div>
+</body>
+</html>

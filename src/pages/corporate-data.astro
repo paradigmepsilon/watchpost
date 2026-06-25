@@ -1,0 +1,80 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import CorporateDataTable from "../components/CorporateDataTable.astro";
+import CertTable from "../components/CertTable.astro";
+import { company } from "../config/company";
+
+const primaryNaics = company.naics.find((n) => n.primary);
+---
+
+<Layout route="/corporate-data">
+  <Section tone="sand" width="narrow">
+    <Eyebrow>Corporate Data</Eyebrow>
+    <h1 class="mt-6 text-[clamp(2.1rem,4.5vw,3rem)] font-semibold">
+      Company facts, stated plainly.
+    </h1>
+    <p class="mt-5 text-lg text-stone">
+      A quick reference for contracting officers, public housing authorities, and grant
+      reviewers. Identifiers and certifications are shown at their current, accurate
+      standing.
+    </p>
+  </Section>
+
+  <Section tone="linen" width="narrow" class="!py-[clamp(2.5rem,6vw,4.5rem)]">
+    <h2 class="text-[1.4rem] font-semibold text-pine">Entity</h2>
+    <div class="mt-5">
+      <CorporateDataTable />
+    </div>
+  </Section>
+
+  <Section tone="sand" width="narrow" class="!py-[clamp(2.5rem,6vw,4.5rem)]">
+    <h2 class="text-[1.4rem] font-semibold text-pine">NAICS codes</h2>
+    <p class="mt-2 text-stone">
+      Primary:
+      <span class="font-mono tnum text-pine">{primaryNaics?.code}</span>
+      &mdash; {primaryNaics?.label}.
+    </p>
+    <div class="mt-5 overflow-hidden rounded-2xl border border-whisper bg-linen">
+      <table class="w-full border-collapse text-left text-[0.95rem]">
+        <caption class="sr-only">NAICS codes for Watchpost Supportive Housing, LLC</caption>
+        <thead>
+          <tr class="border-b border-whisper bg-sage-wash/60">
+            <th scope="col" class="px-5 py-3.5 font-semibold text-pine">Code</th>
+            <th scope="col" class="px-5 py-3.5 font-semibold text-pine">Description</th>
+            <th scope="col" class="px-5 py-3.5 font-semibold text-pine">Designation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            company.naics.map((code) => (
+              <tr class="border-b border-whisper last:border-0">
+                <td class="px-5 py-3.5 font-mono tnum text-pine">{code.code}</td>
+                <td class="px-5 py-3.5 text-pine">{code.label}</td>
+                <td class="px-5 py-3.5 text-stone">
+                  {code.primary ? (
+                    <span class="font-semibold text-forest">Primary</span>
+                  ) : (
+                    "Secondary"
+                  )}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section tone="linen" width="narrow" class="!py-[clamp(2.5rem,6vw,4.5rem)]">
+    <h2 class="text-[1.4rem] font-semibold text-pine">Certifications &amp; registrations</h2>
+    <p class="mt-2 text-stone">
+      Current standing. Items in application have been submitted but not yet awarded;
+      items marked planned are scheduled.
+    </p>
+    <div class="mt-5">
+      <CertTable />
+    </div>
+  </Section>
+</Layout>

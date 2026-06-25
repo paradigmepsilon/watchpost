@@ -1,0 +1,77 @@
+---
+/**
+ * Quiet line icons keyed to each program slug. Inline SVG, currentColor,
+ * decorative (aria-hidden). Stroke-based to match the calm, editorial tone.
+ */
+interface Props {
+  slug: string;
+  class?: string;
+}
+const { slug, class: className = "" } = Astro.props;
+const common = {
+  width: "26",
+  height: "26",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  "stroke-width": "1.6",
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  stroke: "currentColor",
+  "aria-hidden": "true",
+} as const;
+---
+
+<span class={`inline-flex ${className}`}>
+  {
+    slug === "hud-vash" && (
+      <svg {...common}>
+        <path d="M3 11.5 12 4l9 7.5" />
+        <path d="M5 10v9h14v-9" />
+        <path d="M10 19v-5h4v5" />
+      </svg>
+    )
+  }
+  {
+    slug === "gpd" && (
+      <svg {...common}>
+        <path d="M4 10.5 12 5l8 5.5" />
+        <path d="M6 9.5V19h12V9.5" />
+        <path d="M9 19v-4a3 3 0 0 1 6 0v4" />
+      </svg>
+    )
+  }
+  {
+    slug === "ssvf" && (
+      <svg {...common}>
+        <path d="M12 20.5s-6.5-4.2-8.4-8.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8.4 5.3C18.5 16.3 12 20.5 12 20.5Z" />
+      </svg>
+    )
+  }
+  {
+    slug === "case-management" && (
+      <svg {...common}>
+        <circle cx="9" cy="8" r="3" />
+        <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
+        <path d="M16 9.5l2 2 3.5-3.5" />
+      </svg>
+    )
+  }
+  {
+    slug === "property-management" && (
+      <svg {...common}>
+        <path d="M4 20V9l8-5 8 5v11" />
+        <path d="M4 20h16" />
+        <path d="M9 20v-5h6v5" />
+        <path d="M14.5 9.5l1.5 1.5" />
+      </svg>
+    )
+  }
+  {
+    slug === "section-8-hcv" && (
+      <svg {...common}>
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <path d="M8 9h8M8 13h8M8 17h5" />
+      </svg>
+    )
+  }
+</span>

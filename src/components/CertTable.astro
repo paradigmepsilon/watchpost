@@ -1,0 +1,50 @@
+---
+import { company } from "../config/company";
+
+/**
+ * Certifications table. Status text is rendered honestly as a quiet badge -
+ * in-progress reads as in-progress. No loud pills, no overstatement.
+ */
+
+// Classify status text into a calm visual tone without changing the wording.
+function tone(status: string): string {
+  const s = status.toLowerCase();
+  if (s.includes("eligible")) return "border-forest/25 bg-forest/8 text-forest";
+  if (s.includes("in process") || s.includes("process"))
+    return "border-harvest/40 bg-harvest/10 text-harvest-deep";
+  return "border-whisper-strong bg-sand text-stone"; // planned / other
+}
+---
+
+<div class="overflow-hidden rounded-2xl border border-whisper bg-linen">
+  <table class="w-full border-collapse text-left text-[0.95rem]">
+    <caption class="sr-only">
+      Watchpost Supportive Housing certifications and current status
+    </caption>
+    <thead>
+      <tr class="border-b border-whisper bg-sage-wash/60">
+        <th scope="col" class="px-5 py-3.5 font-semibold text-pine">Certification</th>
+        <th scope="col" class="px-5 py-3.5 font-semibold text-pine">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        company.certifications.map((cert) => (
+          <tr class="border-b border-whisper last:border-0">
+            <td class="px-5 py-3.5 text-pine">{cert.label}</td>
+            <td class="px-5 py-3.5">
+              <span
+                class:list={[
+                  "inline-block rounded-full border px-2.5 py-0.5 text-[0.8rem] font-medium",
+                  tone(cert.status),
+                ]}
+              >
+                {cert.status}
+              </span>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

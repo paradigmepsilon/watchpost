@@ -1,0 +1,124 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { company, seo as seoMap } from "../config/company";
+
+interface Props {
+  /** Route key into the seo map, e.g. "/services". Falls back to per-prop title/description. */
+  route?: string;
+  title?: string;
+  description?: string;
+  /** Keep this page out of search results (used by /thank-you). */
+  noindex?: boolean;
+}
+
+const { route, title: titleProp, description: descriptionProp, noindex = false } = Astro.props;
+
+const meta = route ? seoMap[route] : undefined;
+const title = titleProp ?? meta?.title ?? company.legalName;
+const description = descriptionProp ?? meta?.description ?? company.positioning;
+
+const canonical = new URL(Astro.url.pathname, company.url).href;
+const ogImage = new URL("/og-default.png", company.url).href;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta name="theme-color" content="#3a5a40" />
+    <meta name="author" content={company.legalName} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.dba} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Organization structured data (helps research/credibility surfaces). -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: company.legalName,
+        alternateName: company.dba,
+        slogan: company.tagline,
+        url: company.url,
+        foundingDate: company.yearEstablished,
+        areaServed: company.serviceArea,
+        description: company.positioning,
+      })}
+    />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-forest focus:px-4 focus:py-2 focus:text-linen"
+    >
+      Skip to main content
+    </a>
+
+    <Header />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer year={year} />
+
+    <!-- Quiet, accessible scroll reveals. Pure progressive enhancement:
+         if JS is off, .reveal elements are made visible by this no-op fallback. -->
+    <script>
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const items = document.querySelectorAll<HTMLElement>(".reveal");
+
+      if (prefersReduced || !("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+        );
+        items.forEach((el) => observer.observe(el));
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* Tailwind provides sr-only; ensure the skip-link is fully reachable. */
+  .sr-only:not(.focus\:not-sr-only) {
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import Button from "../components/Button.astro";
+import Card from "../components/Card.astro";
+import Picture from "../components/Picture.astro";
+import ProgramIcon from "../components/ProgramIcon.astro";
+import { company, programs } from "../config/company";
+---
+
+<Layout route="/">
+  <!-- Hero: split / left-aligned (never centered) -->
+  <section class="bg-sand">
+    <div
+      class="mx-auto grid max-w-[1180px] items-center gap-12 px-5 py-[clamp(3.5rem,7vw,6.5rem)] sm:px-8 lg:grid-cols-[1.05fr_0.95fr]"
+    >
+      <div>
+        <Eyebrow>Veteran Supportive Housing · Georgia</Eyebrow>
+        <h1 class="mt-6 text-[clamp(2.4rem,5.5vw,3.7rem)] font-semibold leading-[1.05]">
+          {company.legalName.replace(", LLC", "")}
+        </h1>
+        <p class="mt-5 max-w-[34ch] text-[clamp(1.2rem,2.4vw,1.5rem)] font-medium text-forest">
+          {company.tagline}
+        </p>
+        <p class="mt-5 max-w-[52ch] text-lg text-stone">
+          {company.positioning}
+        </p>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <Button href="/contact">Start a partner inquiry</Button>
+          <Button href="/services" variant="secondary">See our programs</Button>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <Picture
+          name="home-hero"
+          width={1100}
+          height={1366}
+          ratio="aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5]"
+          eager={true}
+          alt="A veteran being welcomed at the front door of a warm, well-kept home and handed the keys by a housing case worker in golden afternoon light"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission / veteran-led message -->
+  <Section tone="wash">
+    <div class="max-w-[760px]">
+      <Eyebrow>Our purpose</Eyebrow>
+      <h2 class="mt-6 text-[clamp(1.8rem,3.4vw,2.5rem)] font-semibold">
+        Housing for veterans, delivered by people who served.
+      </h2>
+      <p class="mt-6 text-lg text-stone">
+        Watchpost Supportive Housing pairs hands-on residential property management
+        with veteran-centered service coordination. We partner with the Department
+        of Veterans Affairs, local public housing authorities, and community-based
+        veteran service organizations to help veterans find and keep stable housing
+        across the Atlanta metro area and the State of Georgia.
+      </p>
+      <p class="mt-4 text-lg text-stone">
+        Veteran-led and veteran-delivered, our model is built on lived experience
+        and a decade-plus foundation in residential operations.
+      </p>
+    </div>
+
+    <div class="reveal mt-12">
+      <Picture
+        name="mission"
+        width={1500}
+        height={1120}
+        ratio="aspect-[16/9]"
+        alt="A military veteran in relaxed conversation with a social worker and another resident in a comfortable, sunlit living room"
+      />
+    </div>
+  </Section>
+
+  <!-- Program summary -->
+  <Section tone="sand">
+    <Eyebrow>What we do</Eyebrow>
+    <div class="mt-6 flex flex-wrap items-end justify-between gap-4">
+      <h2 class="max-w-[20ch] text-[clamp(1.7rem,3.2vw,2.3rem)] font-semibold">
+        A continuum of veteran housing programs.
+      </h2>
+      <a href="/services" class="text-[0.98rem] font-semibold text-forest no-underline hover:underline">
+        Explore all programs &rarr;
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        programs.map((program) => (
+          <Card class="reveal">
+            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-forest/8 text-forest ring-1 ring-forest/10">
+              <ProgramIcon slug={program.slug} />
+            </span>
+            <h3 class="mt-4 text-[1.18rem] font-semibold text-pine">{program.name}</h3>
+            <p class="mt-2 text-[0.97rem] text-stone">{program.summary}</p>
+          </Card>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Closing CTA -->
+  <Section tone="wash" width="narrow" class="text-center">
+    <div class="mx-auto max-w-[46ch]">
+      <Eyebrow class="items-center">Partner with us</Eyebrow>
+      <h2 class="mt-6 text-[clamp(1.7rem,3.2vw,2.3rem)] font-semibold">
+        Building stable housing for those who served.
+      </h2>
+      <p class="mt-5 text-lg text-stone">
+        We welcome conversations with VA program staff, public housing authorities,
+        and veteran service organizations across Georgia.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <Button href="/contact">Start a partner inquiry</Button>
+      </div>
+    </div>
+  </Section>
+</Layout>

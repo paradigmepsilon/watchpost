@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="120" viewBox="0 0 520 120" role="img" aria-label="Watchpost Supportive Housing">
+  <title>Watchpost Supportive Housing — primary horizontal lockup</title>
+  <!--
+    Primary lockup. Icon + wordmark, on transparent.
+    Fonts: "Fraunces" (display) + "Source Sans 3" (label). When using outside a
+    Fraunces/Source-Sans environment, convert text to outlines (see brand/README.md).
+  -->
+  <g transform="translate(8 30)">
+    <!-- sentinel mark, scaled from the 34px master -->
+    <g transform="scale(1.7)">
+      <path d="M17 6 L28 16" stroke="#22302a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M17 6 L6 16" stroke="#22302a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M6 23 H28" stroke="#b08a2e" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="17" cy="6" r="2.1" fill="#22302a"/>
+    </g>
+  </g>
+  <g transform="translate(108 0)">
+    <text x="0" y="58"
+      font-family="'Fraunces', Georgia, 'Times New Roman', serif"
+      font-size="44" font-weight="600" letter-spacing="-0.5"
+      fill="#22302a">Watchpost</text>
+    <text x="2" y="84"
+      font-family="'Source Sans 3', system-ui, sans-serif"
+      font-size="15" font-weight="600" letter-spacing="3"
+      fill="#5b665e">SUPPORTIVE HOUSING</text>
+  </g>
+</svg>
