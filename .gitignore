@@ -25,3 +25,7 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# local Claude Code tooling, not project source
+.claude/
+.agents/
